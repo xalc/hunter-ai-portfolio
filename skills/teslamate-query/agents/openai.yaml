@@ -1,0 +1,10 @@
+interface:
+  display_name: "TeslaMate Query"
+  short_description: "查询 TeslaMate 车辆状态、行程、充电和统计数据"
+  default_prompt: "Use $teslamate-query to answer my TeslaMate question with the minimum necessary data."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "teslamate"
+      description: "Authenticated read-only TeslaMate MCP service"
+      transport: "streamable_http"

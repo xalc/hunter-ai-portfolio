@@ -1,0 +1,1 @@
+"""Tailnet inventory MCP server."""

@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --project mcp/tailnet-ai-manager --locked
+      - name: Validate repository and Skills
+        run: uv run --project mcp/tailnet-ai-manager python scripts/validate_repository.py
+      - name: Test Tailnet MCP
+        run: uv run --project mcp/tailnet-ai-manager --with pytest pytest -q mcp/tailnet-ai-manager/tests
+      - name: Test Hermes identity routing
+        run: uv run --project mcp/tailnet-ai-manager --with pytest pytest -q plugins/hermes/profile-identity-routing/tests

@@ -1,0 +1,23 @@
+[project]
+name = "tailnet-ai-manager"
+version = "0.1.0"
+description = "Read-only MCP inventory for machines and services in a Tailscale network"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp[cli]>=1.27,<2",
+  "pyyaml>=6.0,<7",
+  "uvicorn>=0.30,<1",
+]
+
+[project.scripts]
+tailnet-ai-manager = "tailnet_ai_manager.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tailnet_ai_manager"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

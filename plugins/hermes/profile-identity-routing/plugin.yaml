@@ -1,0 +1,6 @@
+name: profile_identity_routing
+version: 1.2.4
+description: Route shared Feishu chats and identities with reply labels and group context.
+author: Local
+provides_hooks:
+  - pre_gateway_dispatch

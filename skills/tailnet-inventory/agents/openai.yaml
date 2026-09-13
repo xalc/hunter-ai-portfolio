@@ -1,0 +1,10 @@
+interface:
+  display_name: "Tailnet Inventory"
+  short_description: "盘点 Tailscale 机器、Docker、端口与服务"
+  default_prompt: "Use $tailnet-inventory to inspect machines and list services in my Tailscale network."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "tailnet_inventory"
+      description: "Read-only inventory of Tailscale machines and deployed services"
+      transport: "stdio"

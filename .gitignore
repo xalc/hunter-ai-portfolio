@@ -1,0 +1,14 @@
+.DS_Store
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.token
+secrets/
+config/*.yaml
+!config/*.example.yaml
+config/*.env
+!config/*.env.example

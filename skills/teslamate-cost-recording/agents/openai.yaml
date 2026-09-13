@@ -1,0 +1,10 @@
+interface:
+  display_name: "TeslaMate Charging Cost"
+  short_description: "匹配充电账单并通过审批安全写入 TeslaMate"
+  default_prompt: "Use $teslamate-cost-recording to match this charging payment and request an approved TeslaMate cost update."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "teslamate_cost"
+      description: "TeslaMate expense MCP with host approval"
+      transport: "streamable_http"

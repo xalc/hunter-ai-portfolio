@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tesla2Story Trip Capture"
+  short_description: "自然记录旅途素材并整理为可验证的故事简报"
+  default_prompt: "Use $tesla2story-trip-capture to preserve this travel moment and connect it to my trip story."

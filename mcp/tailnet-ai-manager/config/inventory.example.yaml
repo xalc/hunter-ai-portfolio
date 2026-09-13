@@ -1,0 +1,20 @@
+machines:
+  app-server:
+    ssh_user: operator
+    network_interface: eth0
+    vnstat_interface: app_wan
+    traffic_timezone: UTC
+  router:
+    ssh_user: root
+    identity_file: /etc/tailnet-ai-manager/keys/router
+    network_interface: wan0
+    vnstat_interface: router_wan
+    traffic_timezone: UTC
+
+services:
+  - machine: app-server
+    name: Example Dashboard
+    protocol: tcp
+    port: 8080
+    url: http://app-server.example.ts.net:8080/
+    description: Example private service
