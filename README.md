@@ -1,4 +1,4 @@
-# Personal AI Toolkit
+# Hunter AI Portfolio
 
 [简体中文](README.zh-CN.md)
 

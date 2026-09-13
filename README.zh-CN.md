@@ -1,8 +1,8 @@
-# 个人 AI 工具集
+# Hunter AI Portfolio
 
 [English](README.md)
 
-这是一个可公开复用、跨 Agent 的个人工具仓库，包含五个 Skills、只读
+这是 Hunter 的可公开复用、跨 Agent AI 工具作品集，包含五个 Skills、只读
 Tailnet MCP 和 Hermes 多身份路由插件。真实机器清单、服务地址、SSH 密钥和
 Token 均保留在本地，不进入 Git。
 
