@@ -300,6 +300,16 @@ identity_routing:
             name=name, callback=callback
         )
     )
+    # This unit test verifies configuration selection, not integration with an
+    # installed Hermes runtime. Dedicated tests below exercise each patch with
+    # lightweight fake classes.
+    monkeypatch.setattr(plugin, "_install_feishu_reconnect_loop_patch", lambda: None)
+    monkeypatch.setattr(
+        plugin, "_install_secondary_feishu_profile_source_patch", lambda: None
+    )
+    monkeypatch.setattr(
+        plugin, "_install_gateway_authorization_class_patch", lambda: None
+    )
     monkeypatch.setenv("HERMES_IDENTITY_ROUTING_CONFIG", str(config_path))
     plugin.register(ctx)
     assert plugin._router.config_path == config_path
