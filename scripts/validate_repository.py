@@ -59,8 +59,13 @@ def scan_private_material() -> None:
         "long bearer token": re.compile(r"Bearer [A-Za-z0-9._-]{20,}"),
     }
     suffixes = {".md", ".py", ".yaml", ".yml", ".json", ".toml", ".env", ".example"}
+    ignored_parts = {".git", ".venv", ".pytest_cache", "__pycache__"}
     for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts or path.name == "uv.lock":
+        if (
+            not path.is_file()
+            or ignored_parts.intersection(path.parts)
+            or path.name == "uv.lock"
+        ):
             continue
         if path.suffix not in suffixes and ".env." not in path.name:
             continue
