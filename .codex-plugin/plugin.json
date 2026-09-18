@@ -1,6 +1,6 @@
 {
   "name": "hunter-ai-portfolio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reusable personal AI skills plus audited MCP and Hermes integration sources.",
   "author": {
     "name": "Hunterxalc"
@@ -8,8 +8,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Hunter AI Portfolio",
-    "shortDescription": "TeslaMate、Tailnet 与多身份路由个人工具集",
-    "longDescription": "Reusable skills for TeslaMate and Tailnet, with source packages for a read-only Tailnet MCP and Hermes identity routing.",
+    "shortDescription": "TeslaMate、Tailnet、OCI 与多身份路由个人工具集",
+    "longDescription": "Reusable skills for TeslaMate and Tailnet, plus read-only MCP sources for Tailnet inventory and OCI cost checks and a Hermes identity-routing plugin.",
     "developerName": "Hunterxalc",
     "category": "Productivity",
     "capabilities": ["skills"],

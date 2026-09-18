@@ -16,6 +16,7 @@ inventory stay outside Git.
 | `teslamate-toll-recording` | Skill | Match toll receipts to one or more drives |
 | `tesla2story-trip-capture` | Skill | Capture travel moments and build a story brief |
 | `mcp/tailnet-ai-manager` | MCP | Read-only Tailnet and service inventory |
+| `mcp/oci-cost-mcp` | MCP | Read-only OCI cost and Always Free capacity checks |
 | `plugins/hermes/profile-identity-routing` | Hermes plugin | Route shared chats to isolated profiles |
 
 TeslaMate MCP is maintained as an [independent repository](integrations/teslamate-mcp.md).

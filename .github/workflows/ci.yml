@@ -22,3 +22,6 @@ jobs:
         run: uv run --project mcp/tailnet-ai-manager --with pytest pytest -q mcp/tailnet-ai-manager/tests
       - name: Test Hermes identity routing
         run: uv run --project mcp/tailnet-ai-manager --with pytest pytest -q plugins/hermes/profile-identity-routing/tests
+
+      - name: Test OCI Cost MCP
+        run: PYTHONPATH=mcp/oci-cost-mcp/src uv run --project mcp/tailnet-ai-manager --with pytest --with mcp --with uvicorn pytest -q mcp/oci-cost-mcp/tests

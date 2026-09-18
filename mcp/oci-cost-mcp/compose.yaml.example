@@ -1,0 +1,19 @@
+services:
+  oci-cost-mcp:
+    build: .
+    image: hermes-oci-cost:local
+    container_name: hermes-oci-cost-mcp
+    network_mode: host
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    user: "${OCI_MCP_UID:-1000}:${OCI_MCP_GID:-1000}"
+    environment:
+      OCI_COST_MCP_HOST: "127.0.0.1"
+      OCI_COST_MCP_PORT: "8771"
+      OCI_COST_MCP_TOKEN: ${OCI_COST_MCP_TOKEN}
+      OCI_COST_CONFIG_FILE: /run/secrets/oci/config
+    volumes:
+      - ./config/oci:/run/secrets/oci:ro
