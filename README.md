@@ -10,6 +10,7 @@ inventory stay outside Git.
 
 | Component | Type | Purpose |
 |---|---|---|
+| `blog-publisher` | Skill | Write and illustrate Markdown blog drafts for author review |
 | `tailnet-inventory` | Skill | Query machines, services and traffic with compact output |
 | `teslamate-query` | Skill | Read vehicle, trip, charging and battery data safely |
 | `teslamate-cost-recording` | Skill | Match charging receipts and request approved writes |
@@ -23,9 +24,11 @@ TeslaMate MCP is maintained as an [independent repository](integrations/teslamat
 
 ## Install
 
-The repository root is a Codex plugin, so its five Skills can be installed from
+The repository root is a Codex plugin, so its Skills can be installed from
 this Git repository. Other Agents can copy or link individual folders from
 `skills/` because each uses the portable `SKILL.md` layout.
+
+See the [Blog Publisher Skill setup guide](integrations/blog-authoring-skill.md) for Codex and WorkBuddy.
 
 MCP servers and Hermes plugins require separate runtime configuration. Start
 from committed example files and keep the real versions ignored.
