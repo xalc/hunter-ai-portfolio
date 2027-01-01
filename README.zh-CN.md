@@ -2,14 +2,13 @@
 
 [English](README.md)
 
-这是 Hunter 的可公开复用、跨 Agent AI 工具作品集，包含多个 Skills、只读
+这是 Hunter 的可公开复用、跨 Agent AI 工具作品集，包含可复用 Skills、只读
 Tailnet MCP 和 Hermes 多身份路由插件。真实机器清单、服务地址、SSH 密钥和
 Token 均保留在本地，不进入 Git。
 
 ## 工具目录
 
 - `blog-publisher`：技术博客创作、封面配图、草稿预检和提交，由作者审核发布。
-
 - `tailnet-inventory`：查询 Tailscale 机器、服务、端口和流量。
 - `teslamate-query`：只读查询车辆、行程、充电和电池数据。
 - `teslamate-cost-recording`：匹配充电账单并走宿主审批。

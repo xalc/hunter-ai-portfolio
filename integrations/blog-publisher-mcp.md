@@ -1,6 +1,6 @@
 # Knowledge Next Blog Publisher MCP
 
-Blog Publisher 的实现维护在 [Knowledge Next 仓库](https://github.com/xalc/knowledge-next/tree/master/packages/blog-publisher)。本工具箱只记录接入方式，不复制服务源码或运行凭据。
+Blog Publisher 的实现维护在 [Knowledge Next 仓库](https://github.com/xalc/knowledge-next/tree/master/packages/blog-publisher)。本工具箱维护 [Blog Publisher Skill](../skills/blog-publisher/SKILL.md) 和接入说明。服务源码与发布协议由 Knowledge Next 维护。
 
 ## 安装
 
@@ -16,15 +16,37 @@ npm install --global /path/to/knowledge-next/packages/blog-publisher
 export AI_POST_URL='https://your-blog.example'
 ```
 
-## WorkBuddy / CodeBuddy
+## Codex / WorkBuddy / CodeBuddy
 
-在工具箱仓库根目录运行以下命令，将 MCP 注册到当前 CodeBuddy 用户配置。配置引用本机环境变量，不包含令牌值：
+Codex 可以将 MCP 注册至用户级 `~/.codex/config.toml`，例如使用本机启动环境提供的变量：
+
+```toml
+[mcp_servers.blog-publisher]
+command = "blog-publisher-mcp"
+env_vars = ["AI_POST_URL", "AI_POST_TOKEN"]
+```
+
+桌面端应确保变量由持久化的本机密钥设施注入启动进程，例如使用从系统钥匙串读取令牌的本地启动脚本。完整 Skill 安装见 [接入指南](blog-authoring-skill.md)。
+
+WorkBuddy 桌面端可在 MCP 设置中添加本地 stdio 服务，用户配置通常保存在 `~/.workbuddy/mcp.json`。下面是使用本地密钥启动程序的结构示例，请替换为实际可执行路径：
+
+```json
+{
+  "mcpServers": {
+    "blog-publisher": {"command": "/path/to/local/blog-publisher-launcher", "args": []}
+  }
+}
+```
+
+启动程序应注入 `AI_POST_URL` 和 `AI_POST_TOKEN`，再执行 `blog-publisher-mcp`。也可由支持本地密钥环境的宿主提供两个变量。避免在公共仓库中保存运行配置或凭据。
+
+CodeBuddy CLI 可运行以下命令，将 MCP 注册到当前用户配置，引用本机环境变量：
 
 ```bash
 codebuddy mcp add-json --scope user blog-publisher '{"type":"stdio","command":"blog-publisher-mcp","args":[],"env":{"AI_POST_URL":"${AI_POST_URL}","AI_POST_TOKEN":"${AI_POST_TOKEN}"}}'
 ```
 
-运行 `codebuddy mcp list` 检查注册状态，然后重启 CodeBuddy 会话。若 WorkBuddy 由受限 ACP 桥接器启动，桥接器还必须显式向新会话传入 `blog-publisher` MCP。单独注册 CodeBuddy 用户级配置不保证它会进入桥接器创建的 WorkBuddy 任务。
+运行 `codebuddy mcp list` 检查注册状态，然后重启 CodeBuddy 会话。Codex 和 WorkBuddy 同样需要重新载入 MCP，调用 `list_posts` 确认工具连接正常。若 WorkBuddy 由受限 ACP 桥接器启动，桥接器还必须显式向新会话传入 `blog-publisher` MCP。单独注册 CodeBuddy 用户级配置不保证它会进入桥接器创建的 WorkBuddy 任务。
 
 ## 权限与审核
 
