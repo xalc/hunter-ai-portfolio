@@ -17,6 +17,7 @@ Token 均保留在本地，不进入 Git。
 - `tesla2story-trip-capture`：自然记录旅途素材并整理故事简报。
 - `mcp/tailnet-ai-manager`：只读 Tailnet 资产盘点 MCP。
 - `mcp/oci-cost-mcp`：只读 OCI 费用查询和 Always Free 容量检查 MCP。
+- `integrations/blog-publisher-mcp.md`：Knowledge Next Blog Publisher MCP 接入与审核说明。
 - `plugins/hermes/profile-identity-routing`：共享入口下的隔离身份路由。
 
 TeslaMate MCP 保持[独立仓库与版本](integrations/teslamate-mcp.md)，本工具集只保存
